@@ -69,3 +69,31 @@ Its values were generated independently of the engine.
 | 12 | Station 3D scene (three.js / r3f) | **not built**: the screen and panel exist, and the scene area uses the 2D cross-section fallback |
 | 13 | NFC | balance + last ~20 trips read from MRT / Rapid Pass (FeliCa, read-only) — see `NFC_CARD_READING.md`. Needs a dev/store build (not Expo Go); decoder unit-tested, **not yet tested on a real card** |
 | 14–15 | Polish, push alerts, store release | not started |
+
+## Build and deploy (run in `frontend/`)
+
+| Command | What it does |
+|---|---|
+| `npm run check` | typecheck + tests |
+| `npm run build:web` | web build into `dist/` |
+| `npm run deploy:web` | check, web build, then publish to Cloudflare Pages (`metrokoi`, branch `main`). Needs `npx wrangler login` once |
+| `npm run build:android` | Android test build (APK) on EAS, preview profile. Needs `npx eas-cli login` once. The upload is ~5 MB because `.easignore` (repo root) keeps `android/`, `node_modules` and `.env` out |
+| `npm run build:android:release` | Android store build (production profile) |
+| `npm run build:ios` | iPhone build (needs an Apple developer account) |
+| `npm run build:all` | web build + Android test build |
+
+The EAS builds read the `EXPO_PUBLIC_*` keys from the EAS environment, not from `.env`.
+
+### GitHub Actions (`.github/workflows/`)
+
+| Workflow | When | What |
+|---|---|---|
+| `check.yml` | every pull request and push to `main` | typecheck + tests |
+| `web-deploy.yml` | push to `main` touching `frontend/`, or by hand | check, web build, Cloudflare Pages deploy |
+| `android-apk.yml` | by hand | APK built on GitHub's machines (debug-signed), under the run's Artifacts |
+| `android-build.yml` | by hand | starts an EAS cloud build (needs `EXPO_TOKEN`) |
+
+Repository secrets to add (Settings > Secrets and variables > Actions): `CLOUDFLARE_API_TOKEN` (permission
+"Cloudflare Pages: Edit"), `CLOUDFLARE_ACCOUNT_ID`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`,
+`EXPO_PUBLIC_GOOGLE_MAPS_API_KEY`, and `EXPO_TOKEN` for the EAS one. The EXPO_PUBLIC values end up inside the app, so use the anon
+key only, never a service key.

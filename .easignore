@@ -1,0 +1,37 @@
+# What EAS Build must NOT upload. When this file exists EAS uses it instead of .gitignore, so everything from
+# .gitignore is repeated here. The generated android/ and ios/ folders are rebuilt by EAS (Continuous Native Generation).
+
+# dependencies and generated folders (the big ones: android/ alone is ~1.5 GB)
+node_modules
+android
+ios
+dist
+web-build
+.expo
+.kotlin
+expo-env.d.ts
+
+# secrets and local files (the EXPO_PUBLIC_* keys come from the EAS environment)
+.env
+.env*.local
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+.DS_Store
+
+# logs and caches
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.metro-health-check*
+*.tsbuildinfo
+
+# not needed to build the app
+docs
+supabase/.temp
+.git
+.claude
+.wrangler
