@@ -4,10 +4,10 @@ import { kvStore } from './storage';
  * Offline map tiles: the 3D map's real-map data (OpenStreetMap buildings, streets, place names) is saved here
  * once it has been fetched, so any area the rider has already looked at still draws with no connection.
  * The 3D page asks for a tile by key and hands over a tile after fetching it (messages in GoogleMapView).
- * Only the newest MAX_TILES are kept (about 40 MB at most), the oldest are dropped.
+ * Only the newest MAX_TILES are kept (a few hundred MB at most), the oldest are dropped.
  */
 const kv = kvStore('metro-koi-tiles');
-const MAX_TILES = 40;
+const MAX_TILES = 120;
 const INDEX = 'index';
 
 interface Entry {
