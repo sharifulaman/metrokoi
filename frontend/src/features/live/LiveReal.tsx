@@ -184,9 +184,12 @@ export function LiveReal() {
     setUserFocus(fix ? { lat: fix.lat, lng: fix.lng } : null);
     setRecenter((n) => n + 1);
   };
-  /** locate button: on the rider already -> jump to their nearest metro station; otherwise back to the rider */
+  /** locate button: on (rider shown) -> tapping turns it off and goes to the nearest metro station; off -> back to the rider */
+  const followNextOff = () => setFollowNext(false);
   const onLocatePress = () => {
-    if (userFocus && nearestId && !headingUp && !view3d) {
+    if (userFocus && nearestId) {
+      setHeadingUp(false);
+      followNextOff();
       selectStation(nearestId);
       setRecenter((n) => n + 1);
       return;
@@ -298,22 +301,22 @@ export function LiveReal() {
   // line closed: a train waits at each terminal for its first run (both on platform 1 at their terminus)
   const parked: MapTrain[] = closedUntil
     ? (['SB', 'NB'] as const).map((dir) => {
-        const c = dhakaClock(closedUntil);
-        const hh = String(Math.floor(c.sec / 3600)).padStart(2, '0');
-        const mm = String(Math.floor((c.sec % 3600) / 60)).padStart(2, '0');
-        const id = `${dir}-${hh}${mm}`;
-        const at = fmtClock(c.sec, lang);
-        const platform = t('common.platform', { n: fmtNum(platformNo(dir, dir === 'SB' ? 0 : lastIdx), lang) });
-        return {
-          id,
-          dir,
-          state: 'ESTIMATED',
-          f: dir === 'SB' ? 0 : 1,
-          women: t('live.womenCoach'),
-          label: t('live.parkedTag', { id, time: at }),
-          callout: { title: `${platform} · ${id}`, rows: [[t('live.hint.leaves'), at]] as [string, string][] },
-        } satisfies MapTrain;
-      })
+      const c = dhakaClock(closedUntil);
+      const hh = String(Math.floor(c.sec / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((c.sec % 3600) / 60)).padStart(2, '0');
+      const id = `${dir}-${hh}${mm}`;
+      const at = fmtClock(c.sec, lang);
+      const platform = t('common.platform', { n: fmtNum(platformNo(dir, dir === 'SB' ? 0 : lastIdx), lang) });
+      return {
+        id,
+        dir,
+        state: 'ESTIMATED',
+        f: dir === 'SB' ? 0 : 1,
+        women: t('live.womenCoach'),
+        label: t('live.parkedTag', { id, time: at }),
+        callout: { title: `${platform} · ${id}`, rows: [[t('live.hint.leaves'), at]] as [string, string][] },
+      } satisfies MapTrain;
+    })
     : [];
 
   return (
@@ -381,17 +384,17 @@ export function LiveReal() {
             </Stack>
             <Stack gap={2}>
               <IconButton icon="box" label={view3d ? '2D' : '3D'} size="sm" elevated active={view3d} accessibilityLabel={t(view3d ? 'live.tilt2d' : 'live.tilt3d')} onPress={() => {
-                  // entering 3D: follow the next train so it can be watched going station to station
-                  if (!view3d) {
-                    setSelStation(undefined);
-                    setUserFocus(null);
-                    setNear(true);
-                    // nothing running (line closed): go to the train waiting at Uttara North
-                    if (trains.length === 0 && parked[0]) setSelTrain(parked[0].id);
-                    else setFollowNext(true);
-                  }
-                  setView3d((v) => !v);
-                }} testID="open-3d" />
+                // entering 3D: follow the next train so it can be watched going station to station
+                if (!view3d) {
+                  setSelStation(undefined);
+                  setUserFocus(null);
+                  setNear(true);
+                  // nothing running (line closed): go to the train waiting at Uttara North
+                  if (trains.length === 0 && parked[0]) setSelTrain(parked[0].id);
+                  else setFollowNext(true);
+                }
+                setView3d((v) => !v);
+              }} testID="open-3d" />
               {view3d ? (
                 <IconButton icon="map" size="sm" elevated active={realMap} accessibilityLabel={t(realMap ? 'live.realMapOff' : 'live.realMapOn')} onPress={() => setRealMap(!realMap)} testID="real-map" />
               ) : null}
