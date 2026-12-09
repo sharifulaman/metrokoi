@@ -7,6 +7,8 @@ import { useEffect, useState } from 'react';
 import { AppProviders, AppStack } from '@/components/AppShell';
 import { useLiveConnection } from '@/features/live/useLiveConnection';
 import { useNearStationAlert } from '@/features/notify/useNearStationAlert';
+import { useRideProgressNotification } from '@/features/notify/useRideProgressNotification';
+import { useServiceReminders } from '@/features/notify/useServiceReminders';
 import { useAutoRideDetector } from '@/features/ride/useAutoRideDetector';
 import { initI18n, useI18nLanguage } from '@/i18n';
 import { useClock } from '@/store/clock';
@@ -22,6 +24,8 @@ function Root() {
   useI18nLanguage(lang);
   useLiveConnection();
   useNearStationAlert();
+  useRideProgressNotification();
+  useServiceReminders();
   useAutoRideDetector();
 
   useEffect(() => useClock.getState().stop(), []);

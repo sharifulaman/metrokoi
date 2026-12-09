@@ -4,7 +4,8 @@ import { useUserLocation } from '@/features/map/useUserLocation';
 import { useDepartures } from '@/features/stations/useDepartures';
 import { stationName, useStations } from '@/features/stations/useStations';
 import { useT } from '@/i18n';
-import { fmtEtaAt } from '@/lib/fmt';
+import { fmtClock, fmtEta } from '@/lib/fmt';
+import { dhakaClock } from '@/lib/schedule';
 import { haversineM } from '@/lib/geo';
 import { useSettings } from '@/store/settings';
 
@@ -21,7 +22,7 @@ const last: { id: string | null; at: number } = { id: null, at: 0 };
  * ("Near Farmgate: towards Motijheel ~4 min, towards Uttara North 7 min"). Works while the app is open.
  */
 export function useNearStationAlert() {
-  const enabled = useSettings((s) => s.notifications);
+  const enabled = useSettings((s) => s.notifications && s.notifyTypes.nearStation);
   const { user } = useUserLocation({ enabled, slow: true });
   const { list } = useStations();
   const { t, lang } = useT();
@@ -36,7 +37,7 @@ export function useNearStationAlert() {
     return best && best.d <= NEAR_M ? best.id : null;
   }, [user, list]);
 
-  const deps = useDepartures(nearId ?? '', 1);
+  const deps = useDepartures(nearId ?? '', 2);
 
   useEffect(() => {
     if (!enabled || !nearId) return;
@@ -47,13 +48,15 @@ export function useNearStationAlert() {
     const lines = (['SB', 'NB'] as const)
       .filter((dir) => !deps.isTerminusFor[dir] && deps.byDir[dir][0])
       .map((dir) => {
-        const d = deps.byDir[dir][0];
-        return `${t(`timetable.${dir}`)}: ${fmtEtaAt(d.etaSec, d.atSec, d.source, lang)}`;
+        // each train: how long to wait and the clock time it arrives, so the note stays right after it is read later
+        const nowSec = dhakaClock(now).sec;
+        const trains = deps.byDir[dir].map((d) => `${fmtEta(d.etaSec, d.source, lang)} (${fmtClock(d.source === 'schedule' && d.atSec ? d.atSec : nowSec + d.etaSec, lang)})`);
+        return `${t(`timetable.${dir}`)}: ${trains.join(' · ')}`;
       });
     if (lines.length === 0) return;
     last.id = nearId;
     last.at = now;
-    void showNotification(t('notify.title', { name: stationName(st, lang) }), lines.join('\n'));
+    void showNotification(t('notify.title', { name: stationName(st, lang) }), lines.join('\n'), 'nearStation');
     // only a new station (or a switch on) should fire; the live ETAs changing every second must not
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled, nearId]);

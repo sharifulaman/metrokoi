@@ -79,7 +79,7 @@ export function useAutoRideDetector(): void {
       if (settings.notifications && nextStationId && nextStationId === settings.tripTo && nextEtaSec != null && nextEtaSec <= EXIT_ALERT_SEC && alertedFor !== nextStationId) {
         alertedFor = nextStationId;
         const st = c.byId[nextStationId];
-        void showNotification(c.t('autoRide.exitTitle'), c.t('autoRide.exitBody', { name: st ? stationName(st, c.lang) : nextStationId }));
+        void showNotification(c.t('autoRide.exitTitle'), c.t('autoRide.exitBody', { name: st ? stationName(st, c.lang) : nextStationId }), 'exit');
       }
       // ride sharing turned on once: an ON_TRAIN ride shares by itself (only one per ride, never over a manual one)
       if (settings.shareRides && !useRider.getState().session && shareStartedFor !== state.startedAt) {

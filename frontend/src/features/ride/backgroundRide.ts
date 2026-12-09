@@ -112,7 +112,7 @@ async function onFix(loc: Location.LocationObject): Promise<void> {
     alertedFor = nextId;
     const stn = OPEN.find((x) => x.id === nextId);
     const name = stn ? (st.lang === 'bn' ? stn.nameBn : stn.nameEn) : nextId;
-    void showNotification(st.lang === 'bn' ? 'পরের স্টেশনে নামুন' : 'Get off at the next stop', st.lang === 'bn' ? `${name} আসছে, নামার প্রস্তুতি নিন।` : `${name} is next. Get ready to get off.`);
+    void showNotification(st.lang === 'bn' ? 'পরের স্টেশনে নামুন' : 'Get off at the next stop', st.lang === 'bn' ? `${name} আসছে, নামার প্রস্তুতি নিন।` : `${name} is next. Get ready to get off.`, 'exit');
   }
   if (st.shareRides) {
     if (!share || share.startedAt !== ride.startedAt) {

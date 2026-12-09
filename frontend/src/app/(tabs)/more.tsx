@@ -58,7 +58,7 @@ export default function MoreScreen() {
         {Platform.OS !== 'web' ? (
           <SwitchRow label={t('more.autoBg')} subtitle={t('more.autoBgSub')} value={autoBg} onValueChange={toggleAutoBg} divider testID="auto-bg-switch" />
         ) : null}
-        <SwitchRow label={t('more.notifications')} value={notifications} onValueChange={(on) => (on ? void enableNotifications().then(setNotifications) : setNotifications(false))} divider />
+        <ListRow title={t('more.notifications')} leading={<IconTile icon="bell" tone="neutral" />} chevron divider onPress={() => router.push('/notifications')} testID="more-notifications" />
         <ListRow title={t('more.timetable')} leading={<IconTile icon="calendar" tone="neutral" />} chevron divider onPress={() => router.push('/timetable')} />
         <ListRow title={t('more.database')} subtitle={t('more.databaseSub')} leading={<IconTile icon="layers" tone="neutral" />} chevron divider onPress={() => router.push('/database')} testID="more-db" />
         <ListRow title={t('more.privacy')} leading={<IconTile icon="shield" tone="neutral" />} subtitle={t('rider.explain3')} divider />
