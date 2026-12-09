@@ -3,6 +3,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { zustandStorage } from '@/lib/storage';
 import type { Gate } from '@/models';
+import type { Recording } from '@/models/recording';
 
 export type EntryExit = 'entry' | 'exit' | 'both';
 /** `null` = the surveyor did not know: nothing is guessed. */
@@ -41,6 +42,8 @@ export const pointKey = (stationId: string, gate: Gate) => `${stationId}:${gate}
 
 interface SurveyState {
   points: Record<string, SurveyPoint>;
+  /** finished ride recordings (the last few) */
+  recordings: Recording[];
   /** real station stops recorded on trips */
   stops: StopLog[];
   /** the trip survey switch (stays on between visits) */
@@ -51,6 +54,9 @@ interface SurveyState {
   patch(stationId: string, gate: Gate, changes: Partial<SurveyPoint>): void;
   remove(stationId: string, gate: Gate): void;
   clear(): void;
+  saveRecording(r: Recording): void;
+  markRecordingSent(id: string, at: number): void;
+  removeRecording(id: string): void;
   logStop(s: StopLog): void;
   markSent(keys: string[], stopTs: number[], at: number): void;
   clearStops(): void;
@@ -63,6 +69,7 @@ export const useSurvey = create<SurveyState>()(
     (set) => ({
       points: {},
       stops: [],
+      recordings: [],
       tripOn: false,
       unlocked: false,
       save: (p) => set((s) => ({ points: { ...s.points, [pointKey(p.stationId, p.gate)]: p } })),
@@ -77,6 +84,9 @@ export const useSurvey = create<SurveyState>()(
           return { points: rest };
         }),
       clear: () => set({ points: {} }),
+      saveRecording: (r) => set((st) => ({ recordings: [r, ...st.recordings.filter((x) => x.id !== r.id)].slice(0, 8) })),
+      markRecordingSent: (id, at) => set((st) => ({ recordings: st.recordings.map((x) => (x.id === id ? { ...x, sentAt: at } : x)) })),
+      removeRecording: (id) => set((st) => ({ recordings: st.recordings.filter((x) => x.id !== id) })),
       logStop: (stop) => set((s) => ({ stops: [...s.stops, stop].slice(-500) })),
       markSent: (keys, stopTs, at) =>
         set((st) => ({

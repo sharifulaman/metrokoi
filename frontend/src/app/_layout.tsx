@@ -1,5 +1,6 @@
 // background tasks must be defined when the bundle loads (a background launch mounts no screens)
 import '@/features/ride/backgroundRide';
+import '@/features/survey/recordTask';
 import * as Location from 'expo-location';
 import { useRouter, useSegments } from 'expo-router';
 import { useEffect, useState } from 'react';

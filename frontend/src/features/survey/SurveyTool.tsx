@@ -99,7 +99,7 @@ interface StripItem {
 }
 
 /** Stations in one row that scrolls sideways; the chosen one is kept in view. */
-function StationStrip({ items, value, onChange, nearLabel }: { items: StripItem[]; value: string; onChange(id: string): void; nearLabel: string }) {
+export function StationStrip({ items, value, onChange, nearLabel }: { items: StripItem[]; value: string; onChange(id: string): void; nearLabel: string }) {
   const { c } = useTheme();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const xs = useRef<Record<string, { x: number; w: number }>>({});

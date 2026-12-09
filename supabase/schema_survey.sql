@@ -35,6 +35,15 @@ create table if not exists public.stop_logs (
 );
 alter table public.stop_logs enable row level security;
 
+create table if not exists public.ride_recordings (
+  id text primary key check (char_length(id) between 8 and 64),
+  device_id text not null check (char_length(device_id) between 8 and 64),
+  kind text not null check (kind in ('metro', 'bus')),
+  data jsonb not null check (pg_column_size(data) < 600000),
+  created_at timestamptz not null default now()
+);
+alter table public.ride_recordings enable row level security;
+
 -- One row per device per gate: sending again replaces that phone's earlier point.
 create or replace function public.submit_gate_survey(p jsonb)
 returns void language plpgsql security definer set search_path = public as $$
@@ -59,6 +68,15 @@ begin
   select x->>'deviceId', x->>'stationId', x->>'dir', to_timestamp(((x->>'arriveTs')::float8) / 1000), (x->>'dwellSec')::int
   from jsonb_array_elements(p) x
   on conflict do nothing;
+end $$;
+
+-- A whole ride recording (the phone's file: rows, marks, stops). One row per recording id; sending again replaces it.
+create or replace function public.submit_ride_recording(p jsonb)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.ride_recordings (id, device_id, kind, data)
+  values (p->>'id', p->>'deviceId', p->>'kind', p->'data')
+  on conflict (id) do update set data = excluded.data, kind = excluded.kind;
 end $$;
 
 -- Counts anyone may see: how many people took part, and how many surveyed each gate.
@@ -91,6 +109,6 @@ returns jsonb language sql security definer set search_path = public stable as $
   ) t;
 $$;
 
-revoke all on function public.submit_gate_survey(jsonb), public.submit_stop_logs(jsonb), public.survey_stats(), public.survey_consensus() from public;
-grant execute on function public.submit_gate_survey(jsonb), public.submit_stop_logs(jsonb), public.survey_stats() to anon, authenticated;
+revoke all on function public.submit_gate_survey(jsonb), public.submit_stop_logs(jsonb), public.submit_ride_recording(jsonb), public.survey_stats(), public.survey_consensus() from public;
+grant execute on function public.submit_gate_survey(jsonb), public.submit_stop_logs(jsonb), public.submit_ride_recording(jsonb), public.survey_stats() to anon, authenticated;
 grant execute on function public.survey_consensus() to service_role;

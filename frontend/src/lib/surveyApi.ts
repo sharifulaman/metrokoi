@@ -1,4 +1,5 @@
 // Gate survey <-> Supabase (supabase/schema_survey.sql): plain REST calls to the functions, no login, no names.
+import type { Recording } from '@/models/recording';
 import type { StopLog, SurveyPoint } from '@/store/survey';
 
 import { config } from './config';
@@ -58,4 +59,10 @@ export async function submitStops(stops: StopLog[], deviceId: string): Promise<b
 
 export async function fetchSurveyStats(): Promise<SurveyStats | null> {
   return rpc<SurveyStats>('survey_stats', {});
+}
+
+/** Sends a whole ride recording (rows, hand marks, stops). */
+export async function submitRecording(r: Recording, deviceId: string): Promise<boolean> {
+  const { id, kind, sentAt: _sent, ...data } = r;
+  return (await rpc('submit_ride_recording', { p: { id, deviceId, kind, data } })) != null;
 }
