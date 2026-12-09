@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Platform } from 'react-native';
 
 import { ScreenHeader } from '@/components/metro';
@@ -10,6 +10,7 @@ import { enableNotifications } from '@/features/notify/notify';
 import { disableBackgroundRide, enableBackgroundRide } from '@/features/ride/backgroundRide';
 import { openAppSettings, showAlert } from '@/lib/alert';
 import { useSettings } from '@/store/settings';
+import { useSurvey } from '@/store/survey';
 
 export default function MoreScreen() {
   const { t, lang } = useT();
@@ -36,6 +37,7 @@ export default function MoreScreen() {
   };
   const { setLang, setThemeMode, setNotifications } = useSettings.getState();
   const [showCredits, setShowCredits] = useState(false);
+  const taps = useRef({ n: 0, at: 0 });
   return (
     <Screen scroll gap={4} withTabBar>
       <ScreenHeader title={t('more.title')} />
@@ -61,11 +63,17 @@ export default function MoreScreen() {
         <ListRow title={t('more.notifications')} leading={<IconTile icon="bell" tone="neutral" />} chevron divider onPress={() => router.push('/notifications')} testID="more-notifications" />
         <ListRow title={t('more.timetable')} leading={<IconTile icon="calendar" tone="neutral" />} chevron divider onPress={() => router.push('/timetable')} />
         <ListRow title={t('more.database')} subtitle={t('more.databaseSub')} leading={<IconTile icon="layers" tone="neutral" />} chevron divider onPress={() => router.push('/database')} testID="more-db" />
+        <ListRow title={t('more.helpSurvey')} subtitle={t('more.helpSurveySub')} leading={<IconTile icon="gate" tone="neutral" />} chevron divider onPress={() => router.push('/help-survey')} testID="more-help-survey" />
         <ListRow title={t('more.privacy')} leading={<IconTile icon="shield" tone="neutral" />} subtitle={t('rider.explain3')} divider />
-        <ListRow title={t('more.about')} leading={<IconTile icon="info" tone="neutral" />} chevron divider onPress={() => setShowCredits((v) => !v)} />
+        <ListRow title={t('more.about')} leading={<IconTile icon="info" tone="neutral" />} chevron divider onPress={() => {
+          setShowCredits((v) => !v);
+          // seven quick taps on About open the field tools in a release build
+          const now = Date.now();
+          taps.current = now - taps.current.at < 1500 ? { n: taps.current.n + 1, at: now } : { n: 1, at: now };
+          if (taps.current.n >= 7) useSurvey.getState().unlock();
+        }} />
         {showCredits ? <Text variant="label" tone="muted">{t('more.credits')}</Text> : null}
         <ListRow title={t('more.report')} leading={<IconTile icon="bell" tone="neutral" />} divider />
-        {__DEV__ ? <ListRow title="Field tools (gate survey, ride recorder)" leading={<IconTile icon="pin" tone="neutral" />} chevron divider onPress={() => router.push('/dev/field')} /> : null}
         {__DEV__ ? <ListRow title={t('more.gallery')} leading={<IconTile icon="layers" tone="neutral" />} chevron onPress={() => router.push('/dev/gallery')} /> : null}
       </Card>
     </Screen>

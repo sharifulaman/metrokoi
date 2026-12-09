@@ -14,6 +14,8 @@ interface SettingsState {
   themeMode: ThemeMode;
   onboarded: boolean;
   notifications: boolean;
+  /** the rider read what the gate survey collects and agreed to help */
+  surveyConsent: boolean;
   /** which kinds are on (all on by default) */
   notifyTypes: Record<NotifyType, boolean>;
   /** the one-time location permission prompt has been shown */
@@ -34,6 +36,7 @@ interface SettingsState {
   setThemeMode(m: ThemeMode): void;
   setOnboarded(v: boolean): void;
   setNotifications(v: boolean): void;
+  setSurveyConsent(v: boolean): void;
   setNotifyType(t: NotifyType, on: boolean): void;
   setLocationAsked(v: boolean): void;
   setShareRides(v: boolean): void;
@@ -51,6 +54,7 @@ export const useSettings = create<SettingsState>()(
       themeMode: 'system',
       onboarded: false,
       notifications: false,
+      surveyConsent: false,
       notifyTypes: { nearStation: true, rideProgress: true, exit: true, firstTrain: false, lastTrain: false },
       locationAsked: false,
       deviceId: Crypto.randomUUID(),
@@ -65,6 +69,7 @@ export const useSettings = create<SettingsState>()(
       setThemeMode: (themeMode) => set({ themeMode }),
       setOnboarded: (onboarded) => set({ onboarded }),
       setNotifications: (notifications) => set({ notifications }),
+      setSurveyConsent: (surveyConsent) => set({ surveyConsent }),
       setNotifyType: (t, on) => set((st) => ({ notifyTypes: { ...st.notifyTypes, [t]: on } })),
       setLocationAsked: (locationAsked) => set({ locationAsked }),
       setShareRides: (shareRides) => set({ shareRides }),

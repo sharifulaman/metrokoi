@@ -28,6 +28,10 @@ export interface StationGate {
   /** surveyed points: GPS accuracy (m) of the averaged fix, and the date (YYYY-MM-DD) */
   accuracyM?: number | null;
   surveyedAt?: string | null;
+  /** surveyed: entry only, exit only, or both (null = not known) */
+  entryExit?: 'entry' | 'exit' | 'both' | null;
+  /** surveyed: open all day and night (null = not known; `openFrom`/`openTo` then hold the hours) */
+  open24h?: boolean | null;
 }
 
 export type GateMode = 'entry' | 'exit';

@@ -351,6 +351,14 @@ export const en = {
     lastTitle: 'Last train soon',
     lastBody: 'The last train leaves at {{time}}. Do not miss it.',
   },
+  helpSurvey: {
+    title: 'Help us find the gates',
+    why: 'Many gate positions in the app are estimates. If you stand at the foot of a gate and record for 30 seconds, other riders will find the right gate.',
+    collects: 'What is sent: the GPS point of the gate, your answers (lift etc.) and a random id of this phone. Not your name, phone number or photos.',
+    review: 'Your data does not go straight into the app. We check it and use it once at least two people agree.',
+    agree: 'I agree, start',
+    later: 'Not now',
+  },
   notifySettings: {
     title: 'Notifications',
     master: 'Notifications',
@@ -561,6 +569,8 @@ export const en = {
     unknown: '—',
   },
   more: {
+    helpSurvey: 'Survey',
+    helpSurveySub: 'Help by sharing gate positions and train stop times',
     title: 'More',
     database: 'Database',
     databaseSub: 'Where your data is stored',
