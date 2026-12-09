@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import type { DayType, Direction, Station, TimetableFile } from '../../models/index.ts';
 import { fmtClock, fmtClockRange, fmtEta, fmtEtaAt, fmtNum } from '../fmt.ts';
 import {
+  APP_TIME_OFFSET_SEC,
   buildRunModel,
   dayTypeFor,
   dayTypeOf,
@@ -38,7 +39,7 @@ const golden = read<{
   peakSunThuSB: string[];
 }>('./schedule_cases.json');
 
-const times = (d: DayType, dir: Direction) => terminalDepartures(tt, d, dir).map((x) => secToHHMM(x.departSec));
+const times = (d: DayType, dir: Direction) => terminalDepartures(tt, d, dir).map((x) => secToHHMM(x.departSec - APP_TIME_OFFSET_SEC)); // published terminal time
 // 2026-11-08 is a Sunday; Dhaka 08:20 = 02:20Z
 const SUN_0820 = Date.parse('2026-11-08T02:20:00Z');
 
@@ -141,15 +142,15 @@ test('fmt: Bangla digits and schedule tilde', () => {
 test('playback: next service start when the line is closed', () => {
   const m = buildRunModel(stations, 40, 30);
   const satMidnight = Date.parse('2026-11-06T18:03:00Z'); // Sat 00:03 Dhaka
-  assert.equal(nextServiceStart(tt, m, satMidnight), Date.parse('2026-11-07T00:30:00Z')); // Sat 06:30
+  assert.equal(nextServiceStart(tt, m, satMidnight), Date.parse('2026-11-07T00:30:00Z') + APP_TIME_OFFSET_SEC * 1000); // Sat 06:30 minus the app offset
   const friMorning = Date.parse('2026-11-06T04:00:00Z'); // Fri 10:00 Dhaka
-  assert.equal(nextServiceStart(tt, m, friMorning), Date.parse('2026-11-06T09:00:00Z')); // Fri 15:00
+  assert.equal(nextServiceStart(tt, m, friMorning), Date.parse('2026-11-06T09:00:00Z') + APP_TIME_OFFSET_SEC * 1000); // Fri 15:00 minus the app offset
   assert.equal(nextServiceStart(tt, m, SUN_0820), null); // trains are running
 });
 
 test('scheduled run: id parsing and stop times', () => {
   const m = buildRunModel(stations, 40, 30);
-  assert.deepEqual(parseScheduledId('SB-0710'), { dir: 'SB', departSec: 7 * 3600 + 600 });
+  assert.deepEqual(parseScheduledId('SB-0710'), { dir: 'SB', departSec: 7 * 3600 + 600 + APP_TIME_OFFSET_SEC });
   assert.equal(parseScheduledId('T-17'), null);
   const sb = runStops(m, 'SB', 7 * 3600);
   assert.equal(sb[0].stationId, m.stationIds[0]);

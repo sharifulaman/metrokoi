@@ -79,17 +79,17 @@ export function StationDetailView(p: StationDetailViewProps) {
               ))
             : null}
           <Pressable accessibilityRole="button" accessibilityLabel={p.backLabel} onPress={p.onBack} style={[glass, { left: 16 }, blur]}>
-            <Icon name="back" size={22} color="#0E1A16" />
+            <Icon name="back" size={22} color={c.ink} />
           </Pressable>
           {p.tilt ? (
             <Pressable accessibilityRole="button" accessibilityLabel={p.tilt.label} accessibilityState={{ selected: p.tilt.active }} onPress={p.tilt.onPress} style={[glass, { right: 72, backgroundColor: p.tilt.active ? c.brandSolid : c.glassMap }, blur]}>
-              <Text size={14} lh={1.2} weight={700} color={p.tilt.active ? c.onBrandSolid : '#0E1A16'}>
+              <Text size={14} lh={1.2} weight={700} color={p.tilt.active ? c.onBrandSolid : c.ink}>
                 {p.tilt.active ? '2D' : '3D'}
               </Text>
             </Pressable>
           ) : null}
           <Pressable accessibilityRole="button" accessibilityLabel={p.favouriteLabel} onPress={p.onFavourite} style={[glass, { right: 16 }, blur]}>
-            <Icon name="star" size={22} color={p.favourite ? '#F2A900' : '#0E1A16'} />
+            <Icon name="star" size={22} color={p.favourite ? '#F2A900' : c.ink} />
           </Pressable>
         </View>
 

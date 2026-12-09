@@ -16,6 +16,13 @@ import type {
 
 export const DHAKA_OFFSET_MS = 6 * 3600 * 1000; // Asia/Dhaka is UTC+6, no DST
 /** Line length used only when OSM chainage is missing (spec §18.1, 21.26 km). */
+/**
+ * Every time the app shows is this many seconds earlier than the published timetable: riders compared the app
+ * with the station clock and the app ran one minute late (reported 2026-12; not yet verified at all stations).
+ * Train ids keep the official terminal time (`SB-0810`), so they still match the server.
+ */
+export const APP_TIME_OFFSET_SEC = -60;
+
 export const NOMINAL_LINE_M = 21260;
 
 // ---------- time ----------
@@ -82,7 +89,7 @@ export function terminalDepartures(tt: TimetableFile, dt: DayType, dir: Directio
     const end = hhmmToSec(b.to);
     const nextStart = i + 1 < bands.length ? hhmmToSec(bands[i + 1].from) : Infinity;
     for (let t = Math.max(hhmmToSec(b.from), last == null ? -Infinity : last + h); t <= end && t < nextStart; t += h) {
-      out.push({ direction: dir, departSec: t, trainId: `${dir}-${secToHHMM(t).replace(':', '')}` });
+      out.push({ direction: dir, departSec: t + APP_TIME_OFFSET_SEC, trainId: `${dir}-${secToHHMM(t).replace(':', '')}` });
       last = t;
     }
   });
@@ -406,7 +413,7 @@ export function nextDateOfType(tt: TimetableFile, nowMs: number, type: ServiceDa
 export function parseScheduledId(id: string): { dir: Direction; departSec: number } | null {
   const m = /^(SB|NB)-(\d{2})(\d{2})$/.exec(id);
   if (!m) return null;
-  return { dir: m[1] as Direction, departSec: Number(m[2]) * 3600 + Number(m[3]) * 60 };
+  return { dir: m[1] as Direction, departSec: Number(m[2]) * 3600 + Number(m[3]) * 60 + APP_TIME_OFFSET_SEC };
 }
 
 export interface StopTime {

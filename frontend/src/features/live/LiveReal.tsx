@@ -198,7 +198,9 @@ export function LiveReal() {
     if (headingUp) return setHeadingUp(false);
     // iPhone browsers ask for the compass here (it must come from the tap itself, before any other await)
     const allowed = await requestHeadingPermission();
-    if (!allowed) return setLocNote('noCompass');
+    // no compass (desktop browser, or iPhone permission refused): still switch on, the map then turns by the
+    // direction of travel from GPS, and the note says why it is not following the phone
+    setLocNote(allowed ? null : 'noCompass');
     if (!userFocus) void locate();
     setHeadingUp(true);
   };

@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 
 import { ScreenHeader } from '@/components/metro';
@@ -34,6 +35,7 @@ export default function TimetableScreen() {
           <Button label={t('timetable.flip')} icon="swap" variant="secondary" size="md" onPress={() => setDir(dir === 'SB' ? 'NB' : 'SB')} testID="dir" />
         </Stack>
       </Card>
+      <Button label={t('timetable.chart')} icon="clock" variant="secondary" fullWidth onPress={() => router.push('/timetable-chart')} testID="open-chart" />
       <Card padding={3}>
         {bands.map((b, i) => (
           <ListRow
