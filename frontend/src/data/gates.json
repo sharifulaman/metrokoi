@@ -5,8 +5,8 @@
       "stationId": "uttara-north",
       "gate": "A",
       "corner": "NE",
-      "lat": 23.8698957,
-      "lng": 90.3678249,
+      "lat": 23.869564,
+      "lng": 90.367771,
       "landmarkBn": "ফায়ার সার্ভিস স্টেশন · সোনারগাঁও জনপথ রোড",
       "landmarkEn": "Fire Service & Civil Defense Station · Sonargaon Janapath Rd",
       "hasLift": null,
@@ -14,16 +14,16 @@
       "openFrom": null,
       "openTo": null,
       "walkMin": null,
-      "approx": true,
+      "approx": false,
       "accuracyM": null,
-      "surveyedAt": null
+      "surveyedAt": "2026-12-09"
     },
     {
       "stationId": "uttara-north",
       "gate": "B",
       "corner": "NE",
-      "lat": 23.8682743,
-      "lng": 90.3675394,
+      "lat": 23.868489,
+      "lng": 90.367575,
       "landmarkBn": "আঞ্চলিক পাসপোর্ট অফিস · সেক্টর ১৫",
       "landmarkEn": "Regional Passport Office · Sector 15",
       "hasLift": null,
@@ -31,16 +31,16 @@
       "openFrom": null,
       "openTo": null,
       "walkMin": null,
-      "approx": true,
+      "approx": false,
       "accuracyM": null,
-      "surveyedAt": null
+      "surveyedAt": "2026-12-09"
     },
     {
       "stationId": "uttara-north",
       "gate": "C",
       "corner": "SW",
-      "lat": 23.8683357,
-      "lng": 90.3671946,
+      "lat": 23.868543,
+      "lng": 90.367195,
       "landmarkBn": "ই-পাসপোর্ট কমপ্লেক্স · তুরাগ মডেল থানা",
       "landmarkEn": "E-Passport Complex · Turag Model Police Station",
       "hasLift": null,
@@ -48,16 +48,16 @@
       "openFrom": null,
       "openTo": null,
       "walkMin": null,
-      "approx": true,
+      "approx": false,
       "accuracyM": null,
-      "surveyedAt": null
+      "surveyedAt": "2026-12-09"
     },
     {
       "stationId": "uttara-north",
       "gate": "D",
       "corner": "NW",
-      "lat": 23.8699447,
-      "lng": 90.3674886,
+      "lat": 23.8696067,
+      "lng": 90.3673181,
       "landmarkBn": "এমআরটি লাইন-৬ ডিপো · প্রদর্শনী কেন্দ্র",
       "landmarkEn": "MRT Line-6 Depot · MRT Exhibition Center",
       "hasLift": null,
@@ -65,9 +65,9 @@
       "openFrom": null,
       "openTo": null,
       "walkMin": null,
-      "approx": true,
+      "approx": false,
       "accuracyM": null,
-      "surveyedAt": null
+      "surveyedAt": "2026-12-09"
     },
     {
       "stationId": "uttara-center",
