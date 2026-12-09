@@ -1,67 +1,65 @@
-import {
-  Accessibility,
-  ArrowRight,
-  ArrowUpDown,
-  ArrowUpFromLine,
-  ArrowUpRight,
-  Bell,
-  Box,
-  Building,
-  Calendar,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  CircleDot,
-  CirclePlus,
-  CircleStop,
-  Clock,
-  Compass,
-  CreditCard,
-  DoorOpen,
-  Footprints,
-  Globe,
-  Info,
-  Layers,
-  LayoutGrid,
-  List,
-  Locate,
-  LocateFixed,
-  Lock,
-  Map as MapIcon,
-  MapPin,
-  MapPinOff,
-  Navigation,
-  Moon,
-  Nfc,
-  PenLine,
-  PersonStanding,
-  Plus,
-  Radio,
-  Receipt,
-  ReceiptText,
-  Route,
-  ScanLine,
-  Search,
-  Settings,
-  Share2,
-  Shield,
-  Smartphone,
-  ShieldCheck,
-  Star,
-  Sun,
-  Ticket,
-  TrainFront,
-  Trash2,
-  TriangleAlert,
-  Users,
-  Wallet,
-  WifiOff,
-  X,
-  Play,
-  ZoomIn,
-  ZoomOut,
-  type LucideIcon,
-} from 'lucide-react-native';
+import Accessibility from 'lucide-react-native/icons/accessibility';
+import ArrowRight from 'lucide-react-native/icons/arrow-right';
+import ArrowUpDown from 'lucide-react-native/icons/arrow-up-down';
+import ArrowUpFromLine from 'lucide-react-native/icons/arrow-up-from-line';
+import ArrowUpRight from 'lucide-react-native/icons/arrow-up-right';
+import Bell from 'lucide-react-native/icons/bell';
+import Box from 'lucide-react-native/icons/box';
+import Building from 'lucide-react-native/icons/building';
+import Calendar from 'lucide-react-native/icons/calendar';
+import Check from 'lucide-react-native/icons/check';
+import ChevronLeft from 'lucide-react-native/icons/chevron-left';
+import ChevronRight from 'lucide-react-native/icons/chevron-right';
+import CircleDot from 'lucide-react-native/icons/circle-dot';
+import CirclePlus from 'lucide-react-native/icons/circle-plus';
+import CircleStop from 'lucide-react-native/icons/circle-stop';
+import Clock from 'lucide-react-native/icons/clock';
+import Compass from 'lucide-react-native/icons/compass';
+import CreditCard from 'lucide-react-native/icons/credit-card';
+import DoorOpen from 'lucide-react-native/icons/door-open';
+import Footprints from 'lucide-react-native/icons/footprints';
+import Globe from 'lucide-react-native/icons/globe';
+import Info from 'lucide-react-native/icons/info';
+import Layers from 'lucide-react-native/icons/layers';
+import LayoutGrid from 'lucide-react-native/icons/layout-grid';
+import List from 'lucide-react-native/icons/list';
+import Locate from 'lucide-react-native/icons/locate';
+import LocateFixed from 'lucide-react-native/icons/locate-fixed';
+import Lock from 'lucide-react-native/icons/lock';
+import MapIcon from 'lucide-react-native/icons/map';
+import MapPin from 'lucide-react-native/icons/map-pin';
+import MapPinOff from 'lucide-react-native/icons/map-pin-off';
+import Navigation from 'lucide-react-native/icons/navigation';
+import Moon from 'lucide-react-native/icons/moon';
+import Nfc from 'lucide-react-native/icons/nfc';
+import PenLine from 'lucide-react-native/icons/pen-line';
+import PersonStanding from 'lucide-react-native/icons/person-standing';
+import Plus from 'lucide-react-native/icons/plus';
+import Radio from 'lucide-react-native/icons/radio';
+import Receipt from 'lucide-react-native/icons/receipt';
+import ReceiptText from 'lucide-react-native/icons/receipt-text';
+import Route from 'lucide-react-native/icons/route';
+import ScanLine from 'lucide-react-native/icons/scan-line';
+import Search from 'lucide-react-native/icons/search';
+import Settings from 'lucide-react-native/icons/settings';
+import Share2 from 'lucide-react-native/icons/share-2';
+import Shield from 'lucide-react-native/icons/shield';
+import Smartphone from 'lucide-react-native/icons/smartphone';
+import ShieldCheck from 'lucide-react-native/icons/shield-check';
+import Star from 'lucide-react-native/icons/star';
+import Sun from 'lucide-react-native/icons/sun';
+import Ticket from 'lucide-react-native/icons/ticket';
+import TrainFront from 'lucide-react-native/icons/train-front';
+import Trash2 from 'lucide-react-native/icons/trash-2';
+import TriangleAlert from 'lucide-react-native/icons/triangle-alert';
+import Users from 'lucide-react-native/icons/users';
+import Wallet from 'lucide-react-native/icons/wallet';
+import WifiOff from 'lucide-react-native/icons/wifi-off';
+import X from 'lucide-react-native/icons/x';
+import Play from 'lucide-react-native/icons/play';
+import ZoomIn from 'lucide-react-native/icons/zoom-in';
+import ZoomOut from 'lucide-react-native/icons/zoom-out';
+import type { LucideIcon } from 'lucide-react-native';
 
 import Svg, { Path, Rect } from 'react-native-svg';
 

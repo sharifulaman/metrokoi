@@ -2,13 +2,12 @@ import { NotoSansBengali_400Regular } from '@expo-google-fonts/noto-sans-bengali
 import { NotoSansBengali_500Medium } from '@expo-google-fonts/noto-sans-bengali/500Medium';
 import { NotoSansBengali_600SemiBold } from '@expo-google-fonts/noto-sans-bengali/600SemiBold';
 import { NotoSansBengali_700Bold } from '@expo-google-fonts/noto-sans-bengali/700Bold';
-import {
-  PlusJakartaSans_400Regular,
-  PlusJakartaSans_500Medium,
-  PlusJakartaSans_600SemiBold,
-  PlusJakartaSans_700Bold,
-} from '@expo-google-fonts/plus-jakarta-sans';
+import { PlusJakartaSans_400Regular } from '@expo-google-fonts/plus-jakarta-sans/400Regular';
+import { PlusJakartaSans_500Medium } from '@expo-google-fonts/plus-jakarta-sans/500Medium';
+import { PlusJakartaSans_600SemiBold } from '@expo-google-fonts/plus-jakarta-sans/600SemiBold';
+import { PlusJakartaSans_700Bold } from '@expo-google-fonts/plus-jakarta-sans/700Bold';
 import { useFonts } from 'expo-font';
+import { useEffect, useState } from 'react';
 
 import type { Lang } from '@/models';
 
@@ -25,8 +24,14 @@ export const fontAssets = {
 
 export function useAppFonts(): boolean {
   const [loaded, error] = useFonts(fontAssets);
+  // Never hold the first paint for more than 1.2 s: after that the app shows with the system font and the real fonts swap in.
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setLate(true), 1200);
+    return () => clearTimeout(id);
+  }, []);
   // If fonts fail to load we still render with the system font.
-  return loaded || error != null;
+  return loaded || error != null || late;
 }
 
 const suffix = { 400: '400Regular', 500: '500Medium', 600: '600SemiBold', 700: '700Bold' } as const;
