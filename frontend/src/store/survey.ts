@@ -62,6 +62,7 @@ interface SurveyState {
   clearStops(): void;
   setTripOn(v: boolean): void;
   unlock(): void;
+  lock(): void;
 }
 
 export const useSurvey = create<SurveyState>()(
@@ -96,6 +97,7 @@ export const useSurvey = create<SurveyState>()(
       clearStops: () => set({ stops: [] }),
       setTripOn: (tripOn) => set({ tripOn }),
       unlock: () => set({ unlocked: true }),
+      lock: () => set({ unlocked: false }),
     }),
     { name: 'survey', version: 1, storage: createJSONStorage(() => zustandStorage('metro-koi-survey')) },
   ),

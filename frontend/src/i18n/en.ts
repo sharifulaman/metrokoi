@@ -594,6 +594,12 @@ export const en = {
     credits: 'Map © Google or © OpenStreetMap contributors. Line and station positions © OpenStreetMap contributors. Timetable: DTCA / Rapid Pass.',
     report: 'Report a problem',
     gallery: 'Component gallery',
+    devPin: 'Tester PIN',
+    devPinOk: 'Tester mode on',
+    devPinBad: 'Wrong PIN',
+    devOn: 'Tester mode is on',
+    devOff: 'Turn off',
+    devUnlock: 'Unlock',
     timetable: 'Timetable',
   },
   map: {

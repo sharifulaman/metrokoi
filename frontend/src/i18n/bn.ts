@@ -596,6 +596,12 @@ export const bn: Dict = {
     credits: 'ম্যাপ © Google বা © OpenStreetMap contributors। লাইন ও স্টেশনের অবস্থান © OpenStreetMap contributors। সময়সূচি: ডিটিসিএ / র‍্যাপিড পাস।',
     report: 'সমস্যা জানান',
     gallery: 'কম্পোনেন্ট গ্যালারি',
+    devPin: 'টেস্টার পিন',
+    devPinOk: 'টেস্টার মোড চালু',
+    devPinBad: 'পিন ঠিক নয়',
+    devOn: 'টেস্টার মোড চালু আছে',
+    devOff: 'বন্ধ করুন',
+    devUnlock: 'খুলুন',
     timetable: 'সময়সূচি',
   },
   map: {
