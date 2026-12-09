@@ -81,7 +81,7 @@ export default function StationScheduleScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       <ScrollView ref={scroll} contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: gutter, paddingBottom: insets.bottom + 24, gap: 14 }}>
-        <ScreenHeader title={t('stationDay.title')} subtitle={stationName(st, lang)} onBack={() => goBack()} backLabel={t('common.back')} />
+        <ScreenHeader title={stationName(st, lang)} onBack={() => goBack()} backLabel={t('common.back')} />
         <Segmented<ServiceDayType>
           value={day}
           onChange={setDay}
@@ -92,25 +92,6 @@ export default function StationScheduleScreen() {
           <Segmented<Direction> value={dir} onChange={setDir} options={dirs.map((d) => ({ value: d, label: t(`timetable.${d}`) }))} testID="dir" />
         ) : null}
 
-        <Card padding={3}>
-          <Text weight={700}>{t('stationDay.towards', { name: towards })}</Text>
-          <Text variant="label" tone="muted">
-            {trains.length > 0
-              ? t('stationDay.summary', { n: fmtNum(trains.length, lang), first: fmtClock(trains[0].arriveSec, lang), last: fmtClock(trains[trains.length - 1].arriveSec, lang) })
-              : t('station.noService')}
-          </Text>
-          {isToday && trains.length > 0 ? (
-            <View style={{ marginTop: 4 }}>
-              <Text variant="label" weight={700} tone={next ? 'brand' : 'muted'}>
-                {next
-                  ? waitMin < 1
-                    ? t('stationDay.nextNow', { time: fmtClock(next.arriveSec, lang) })
-                    : t('stationDay.next', { time: fmtClock(next.arriveSec, lang), n: fmtNum(waitMin, lang) })
-                  : t('station.noService')}
-              </Text>
-            </View>
-          ) : null}
-        </Card>
 
         {hours.map((h) => {
           const current = h.hour === nextHour;
@@ -168,7 +149,6 @@ export default function StationScheduleScreen() {
           );
         })}
 
-        <InfoNote text={t('stationDay.note')} />
         <InfoNote text={t('timetable.holiday')} />
       </ScrollView>
     </View>

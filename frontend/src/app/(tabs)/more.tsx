@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Platform } from 'react-native';
 
 import { ScreenHeader } from '@/components/metro';
-import { Card, IconTile, InfoNote, ListRow, Screen, SectionLabel, Segmented, SwitchRow, Text } from '@/components/ui';
+import { Card, IconTile, ListRow, Screen, SectionLabel, Segmented, SwitchRow, Text } from '@/components/ui';
 import { useT } from '@/i18n';
 import type { Lang, ThemeMode } from '@/models';
 import { enableNotifications } from '@/features/notify/notify';
@@ -68,7 +68,6 @@ export default function MoreScreen() {
         {__DEV__ ? <ListRow title="Field tools (gate survey, ride recorder)" leading={<IconTile icon="pin" tone="neutral" />} chevron divider onPress={() => router.push('/dev/field')} /> : null}
         {__DEV__ ? <ListRow title={t('more.gallery')} leading={<IconTile icon="layers" tone="neutral" />} chevron onPress={() => router.push('/dev/gallery')} /> : null}
       </Card>
-      <InfoNote text={t('app.unofficial')} />
     </Screen>
   );
 }
