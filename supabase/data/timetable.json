@@ -1,17 +1,12 @@
 {
   "source": "dmtcl.gov.bd/pages/static-pages/6922df5f933eb65569e218ed (updated 2026-11-19); run time and dwell: rider reports, UNVERIFIED",
   "verifiedAt": "2026-11-26",
-  "version": "2026-11-26.1",
+  "version": "2026-12-09.1",
   "holidayAs": "fri",
   "holidays": [],
   "endToEndMin": 38,
-  "dwellSec": 35,
-  "dwellByStation": {
-    "mirpur-10": 45,
-    "farmgate": 45,
-    "karwan-bazar": 40,
-    "agargaon": 40
-  },
+  "dwellSec": 45,
+  "dwellByStation": {},
   "bands": {
     "sun_thu": {
       "SB": [

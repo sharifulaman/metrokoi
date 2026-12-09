@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 
-import { displayedS } from '@/lib/interpolate';
+import { applyServerUpdate, displayedS, type Kinematics } from '@/lib/interpolate';
 import { estimatedTrains, type RunModel } from '@/lib/schedule';
 import type { Train } from '@/models';
 import { simNow, useClock } from '@/store/clock';
@@ -11,6 +11,8 @@ import { useNow } from '../common/useNow';
 import { useRunModel, useTimetable } from '../timetable/useTimetable';
 
 const MERGE_M = 300;
+/** a timetable estimate this close to the rider's own train is the same train (the timetable can be a few minutes off) */
+const OWN_MERGE_M = 1500;
 /** a rider train with no update for this long is shown as STALE (matches the server's live window) */
 export const LIVE_WINDOW_MS = 15_000;
 /** …and dropped after this long (the server's drop time): a lost connection never leaves ghosts on the map */
@@ -60,16 +62,29 @@ export function useTrains(tickMs = 500, followPlayback = false): { trains: Train
   const live = useLive((s) => s.trains);
   const kin = useLive((s) => s.kin);
   const ride = useRider((s) => s.session);
+  const ownKin = useRef<Kinematics | undefined>(undefined);
   const trains = useMemo(() => {
     const liveList = sim ? [] : Object.values(live).flatMap((t) => liveTrainAt(t, kin[t.id], model, now) ?? []);
+    // The rider's own train follows their phone's GPS: extrapolated at their speed and blended into each new fix, so it
+    // glides between stations instead of sitting with the timetable (which stops it at each station for the dwell
+    // time) and then jumping. It replaces the timetable estimate and any server copy of the same train around it.
+    let own: Train[] = [];
+    if (!sim && ride && !ride.stopReason && ride.direction && ride.lastF != null) {
+      const sFix = model.chainage[0] + ride.lastF * model.lengthM;
+      const v = (ride.direction === 'NB' ? -1 : 1) * (ride.lastSpd ?? 0);
+      const prev = ownKin.current;
+      if (!prev || prev.s0 !== sFix) ownKin.current = applyServerUpdate(prev, sFix, v, now);
+      const sMine = Math.max(model.chainage[0], Math.min(model.chainage[model.chainage.length - 1], displayedS(ownKin.current as Kinematics, now)));
+      own = [{ id: LOCAL_TRAIN_ID, dir: ride.direction, s: sMine, v, lat: null, lng: null, hdg: null, state: 'LIVE', riders: 1, nextStation: null, etaSec: null, ts: now }];
+    } else {
+      ownKin.current = undefined;
+    }
+    const near = (x: Train, m: number) => own.some((o) => o.dir === x.dir && Math.abs(o.s - x.s) <= m);
+    const liveShown = liveList.filter((l) => !near(l, MERGE_M));
     const est = estimatedTrains(tt, model, now).filter(
-      (e) => !liveList.some((l) => l.sched === e.id || (l.dir === e.dir && Math.abs(l.s - e.s) <= MERGE_M)),
+      (e) => !liveShown.some((l) => l.sched === e.id || (l.dir === e.dir && Math.abs(l.s - e.s) <= MERGE_M)) && !near(e, OWN_MERGE_M),
     );
-    const own: Train[] =
-      !sim && ride && !ride.acked && !ride.stopReason && ride.direction && ride.lastF != null
-        ? [{ id: LOCAL_TRAIN_ID, dir: ride.direction, s: model.chainage[0] + ride.lastF * model.lengthM, v: (ride.direction === 'NB' ? -1 : 1) * (ride.lastSpd ?? 0), lat: null, lng: null, hdg: null, state: 'LIVE', riders: 1, nextStation: null, etaSec: null, ts: now }]
-        : [];
-    return [...liveList, ...est, ...own];
+    return [...liveShown, ...est, ...own];
   }, [live, kin, now, tt, model, sim, ride]);
   return { trains, model, now };
 }
