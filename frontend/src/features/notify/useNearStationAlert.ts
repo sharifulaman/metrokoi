@@ -56,7 +56,7 @@ export function useNearStationAlert() {
     if (lines.length === 0) return;
     last.id = nearId;
     last.at = now;
-    void showNotification(t('notify.title', { name: stationName(st, lang) }), lines.join('\n'), 'nearStation');
+    void showNotification(t('notify.title', { name: stationName(st, lang) }), lines.join('\n'), 'nearStation', { url: `/station/${nearId}`, stationId: nearId, category: 'station' });
     // only a new station (or a switch on) should fire; the live ETAs changing every second must not
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled, nearId]);

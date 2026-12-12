@@ -50,7 +50,7 @@ export function useServiceReminders() {
             if (at <= nowMs) continue;
             await Notifications.scheduleNotificationAsync({
               identifier: ID(p.kind, d),
-              content: { title: p.title, body: p.body },
+              content: { title: p.title, body: p.body, data: { url: '/timetable' }, categoryIdentifier: 'service' },
               trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(at), channelId: 'default' },
             });
           }

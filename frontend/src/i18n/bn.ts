@@ -347,6 +347,13 @@ export const bn: Dict = {
     left: 'আর {{n}}টি স্টেশন',
     last: 'শেষ স্টেশন',
   },
+  notifyAction: {
+    open: 'ট্রেন দেখুন',
+    gates: 'গেট দেখুন',
+    mute: '১ ঘণ্টা চুপ',
+    openTrip: 'যাত্রা দেখুন',
+    openTimetable: 'সময়সূচি',
+  },
   svcNotif: {
     firstTitle: 'প্রথম ট্রেন আসছে',
     firstBody: 'প্রথম ট্রেন ছাড়বে {{time}}-এ।',

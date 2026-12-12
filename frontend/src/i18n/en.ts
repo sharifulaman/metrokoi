@@ -345,6 +345,13 @@ export const en = {
     left: '{{n}} stops left',
     last: 'Last stop',
   },
+  notifyAction: {
+    open: 'See trains',
+    gates: 'Gates',
+    mute: 'Mute 1 h',
+    openTrip: 'Open trip',
+    openTimetable: 'Timetable',
+  },
   svcNotif: {
     firstTitle: 'First train soon',
     firstBody: 'The first train leaves at {{time}}.',

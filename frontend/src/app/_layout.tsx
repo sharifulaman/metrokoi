@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 
 import { AppProviders, AppStack } from '@/components/AppShell';
 import { useLiveConnection } from '@/features/live/useLiveConnection';
+import { useNotificationActions } from '@/features/notify/useNotificationActions';
 import { useNearStationAlert } from '@/features/notify/useNearStationAlert';
 import { useRideProgressNotification } from '@/features/notify/useRideProgressNotification';
 import { useServiceReminders } from '@/features/notify/useServiceReminders';
@@ -24,6 +25,7 @@ function Root() {
   initI18n(lang);
   useI18nLanguage(lang);
   useLiveConnection();
+  useNotificationActions();
   useNearStationAlert();
   useRideProgressNotification();
   useServiceReminders();
