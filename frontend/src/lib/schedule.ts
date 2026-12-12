@@ -17,11 +17,10 @@ import type {
 export const DHAKA_OFFSET_MS = 6 * 3600 * 1000; // Asia/Dhaka is UTC+6, no DST
 /** Line length used only when OSM chainage is missing (spec §18.1, 21.26 km). */
 /**
- * Every time the app shows is this many seconds earlier than the published timetable: riders compared the app
- * with the station clock and the app ran one minute late (reported 2026-12; not yet verified at all stations).
- * Train ids keep the official terminal time (`SB-0810`), so they still match the server.
+ * Shift (seconds) applied to every time the app shows. 0 = the published timetable as is. It was -60 for a while (riders saw the
+ * app one minute behind the station clock) and was set back to 0 on request. Train ids keep the official terminal time (`SB-0810`).
  */
-export const APP_TIME_OFFSET_SEC = -60;
+export const APP_TIME_OFFSET_SEC = 0;
 
 export const NOMINAL_LINE_M = 21260;
 
