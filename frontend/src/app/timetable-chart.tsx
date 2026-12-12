@@ -59,12 +59,12 @@ export default function TimetableChartScreen() {
         <ScrollView horizontal showsHorizontalScrollIndicator>
           <View style={{ flexDirection: 'row' }}>
             {cols.map((col) => {
-              const gone = day === today && col.stops[col.stops.length - 1].arriveSec < nowSec;
+              const gone = day === today && col.stops[col.stops.length - 1].departSec < nowSec;
               return (
                 <View key={col.id} style={{ width: COL_W, opacity: gone ? 0.4 : 1 }}>
                   {col.stops.map((s) => (
                     <View key={s.stationId} style={[{ height: ROW_H, alignItems: 'center', justifyContent: 'center' }, border]}>
-                      <Text variant="label">{timeOnly(s.arriveSec)}</Text>
+                      <Text variant="label">{timeOnly(s.departSec)}</Text>
                     </View>
                   ))}
                 </View>

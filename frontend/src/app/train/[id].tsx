@@ -53,14 +53,14 @@ export default function TrainScreen() {
         ? t('train.now')
         : s.etaSec != null
           ? run.phase === 'before'
-            ? fmtClock(s.arriveSec ?? 0, lang)
-            : fmtEtaAt(s.etaSec, s.arriveSec ?? undefined, source, lang)
+            ? fmtClock(s.departSec ?? s.arriveSec ?? 0, lang)
+            : fmtEtaAt(s.etaSec, s.departSec ?? s.arriveSec ?? undefined, source, lang)
           : undefined,
     rightSub:
       s.passed && s.departSec != null
         ? t('train.passed')
         : !s.passed && run.phase === 'running' && s.arriveSec != null && s.etaSec != null && s.etaSec < 3600
-          ? fmtClock(s.arriveSec, lang)
+          ? fmtClock(s.departSec ?? s.arriveSec, lang)
           : undefined,
   }));
 

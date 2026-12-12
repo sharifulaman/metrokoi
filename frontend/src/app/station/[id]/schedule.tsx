@@ -43,12 +43,12 @@ export default function StationScheduleScreen() {
   const isToday = day === today;
   const nowSec = dhakaClock(now).sec;
   const nextIdx = isToday ? trains.findIndex((x) => x.departSec >= nowSec) : -1;
-  const nextHour = nextIdx >= 0 ? Math.floor(trains[nextIdx].arriveSec / 3600) : -1;
+  const nextHour = nextIdx >= 0 ? Math.floor(trains[nextIdx].departSec / 3600) : -1;
 
   const hours = useMemo(() => {
     const out: { hour: number; items: { train: StationTrainTime; i: number }[] }[] = [];
     trains.forEach((train, i) => {
-      const hour = Math.floor(train.arriveSec / 3600);
+      const hour = Math.floor(train.departSec / 3600);
       if (out.length === 0 || out[out.length - 1].hour !== hour) out.push({ hour, items: [] });
       out[out.length - 1].items.push({ train, i });
     });
@@ -127,7 +127,7 @@ export default function StationScheduleScreen() {
                   return (
                     <View
                       key={train.trainId}
-                      accessibilityLabel={fmtClock(train.arriveSec, lang)}
+                      accessibilityLabel={fmtClock(train.departSec, lang)}
                       style={{
                         minWidth: 58,
                         alignItems: 'center',
@@ -139,7 +139,7 @@ export default function StationScheduleScreen() {
                       }}
                     >
                       <Text size={15} lh={1.3} weight={isNext ? 700 : 600} color={isNext ? c.onBrandSolid : undefined} tone={isNext ? undefined : 'ink'} numeric>
-                        {timeOnly(train.arriveSec)}
+                        {timeOnly(train.departSec)}
                       </Text>
                     </View>
                   );

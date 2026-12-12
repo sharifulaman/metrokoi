@@ -305,7 +305,8 @@ export function stationDepartures(
         platform: dir === 'SB' ? 1 : 2,
         etaSec: Math.max(0, Math.round(arr - sec)),
         source: 'schedule',
-        atSec: Math.round(arr),
+        // the clock time shown is when the train leaves (what the station clock / timetable says); etaSec still counts to its arrival
+        atSec: Math.round(leave),
       });
       if (res[dir].length >= limit) break;
     }
