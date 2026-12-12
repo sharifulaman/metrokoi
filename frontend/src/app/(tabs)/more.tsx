@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Linking, Platform } from 'react-native';
+import { Platform } from 'react-native';
 
 import { ScreenHeader } from '@/components/metro';
 import { Button, Card, IconTile, ListRow, Screen, SectionLabel, Segmented, SwitchRow, Text, TextField } from '@/components/ui';
@@ -12,15 +12,10 @@ import { openAppSettings, showAlert } from '@/lib/alert';
 import { useSettings } from '@/store/settings';
 import { useSurvey } from '@/store/survey';
 
-/** The maker of the app, shown under About. Public contact only (no phone number). */
+/** The maker of the app, shown under About. Name and role only. */
 const DEVELOPER = {
   name: 'MD Shariful Aman',
   role: 'Software Developer',
-  links: [
-    { label: 'GitHub', shown: 'github.com/sharifulaman', url: 'https://github.com/sharifulaman' },
-    { label: 'LinkedIn', shown: 'linkedin.com/in/sharifulamann', url: 'https://linkedin.com/in/sharifulamann' },
-    { label: 'Email', shown: 'sharifulaman9@gmail.com', url: 'mailto:sharifulaman9@gmail.com' },
-  ],
 } as const;
 
 export default function MoreScreen() {
@@ -106,9 +101,6 @@ export default function MoreScreen() {
           <>
             <Text variant="label" tone="muted">{t('more.credits')}</Text>
             <ListRow title={DEVELOPER.name} subtitle={`${t('more.builtBy')} · ${DEVELOPER.role}`} leading={<IconTile icon="info" tone="neutral" />} divider />
-            {DEVELOPER.links.map((l) => (
-              <ListRow key={l.label} title={l.label} subtitle={l.shown} leading={<IconTile icon="globe" tone="neutral" />} chevron divider onPress={() => void Linking.openURL(l.url)} />
-            ))}
           </>
         ) : null}
         {askPin && !tester ? (
