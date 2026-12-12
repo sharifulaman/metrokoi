@@ -598,6 +598,7 @@ export const en = {
     autoBgDenied: 'This needs "Allow all the time" location. You can give it in Settings.',
     privacy: 'Privacy & data',
     about: 'About & credits',
+    builtBy: 'Built by',
     credits: 'Map © Google or © OpenStreetMap contributors. Line and station positions © OpenStreetMap contributors. Timetable: DTCA / Rapid Pass.',
     report: 'Report a problem',
     gallery: 'Component gallery',

@@ -600,6 +600,7 @@ export const bn: Dict = {
     autoBgDenied: '"সবসময়" লোকেশন অনুমতি ছাড়া এটা চালু করা যায় না। সেটিংস থেকে দিতে পারেন।',
     privacy: 'গোপনীয়তা ও তথ্য',
     about: 'পরিচিতি ও কৃতজ্ঞতা',
+    builtBy: 'অ্যাপ তৈরি করেছেন',
     credits: 'ম্যাপ © Google বা © OpenStreetMap contributors। লাইন ও স্টেশনের অবস্থান © OpenStreetMap contributors। সময়সূচি: ডিটিসিএ / র‍্যাপিড পাস।',
     report: 'সমস্যা জানান',
     gallery: 'কম্পোনেন্ট গ্যালারি',

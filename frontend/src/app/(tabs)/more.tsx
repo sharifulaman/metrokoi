@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Platform } from 'react-native';
+import { Linking, Platform } from 'react-native';
 
 import { ScreenHeader } from '@/components/metro';
 import { Button, Card, IconTile, ListRow, Screen, SectionLabel, Segmented, SwitchRow, Text, TextField } from '@/components/ui';
@@ -11,6 +11,17 @@ import { disableBackgroundRide, enableBackgroundRide } from '@/features/ride/bac
 import { openAppSettings, showAlert } from '@/lib/alert';
 import { useSettings } from '@/store/settings';
 import { useSurvey } from '@/store/survey';
+
+/** The maker of the app, shown under About. Public contact only (no phone number). */
+const DEVELOPER = {
+  name: 'MD Shariful Aman',
+  role: 'Software Developer',
+  links: [
+    { label: 'GitHub', shown: 'github.com/sharifulaman', url: 'https://github.com/sharifulaman' },
+    { label: 'LinkedIn', shown: 'linkedin.com/in/sharifulamann', url: 'https://linkedin.com/in/sharifulamann' },
+    { label: 'Email', shown: 'sharifulamann@gmail.com', url: 'mailto:sharifulamann@gmail.com' },
+  ],
+} as const;
 
 export default function MoreScreen() {
   const { t, lang } = useT();
@@ -91,7 +102,15 @@ export default function MoreScreen() {
             else useSurvey.getState().unlock();
           }
         }} />
-        {showCredits ? <Text variant="label" tone="muted">{t('more.credits')}</Text> : null}
+        {showCredits ? (
+          <>
+            <Text variant="label" tone="muted">{t('more.credits')}</Text>
+            <ListRow title={DEVELOPER.name} subtitle={`${t('more.builtBy')} · ${DEVELOPER.role}`} leading={<IconTile icon="info" tone="neutral" />} divider />
+            {DEVELOPER.links.map((l) => (
+              <ListRow key={l.label} title={l.label} subtitle={l.shown} leading={<IconTile icon="globe" tone="neutral" />} chevron divider onPress={() => void Linking.openURL(l.url)} />
+            ))}
+          </>
+        ) : null}
         {askPin && !tester ? (
           <>
             <TextField label={t('more.devPin')} value={pin} onChangeText={(v) => { setPin(v); setPinBad(false); }} keyboardType="numeric" maxLength={12} autoFocus testID="tester-pin" />
