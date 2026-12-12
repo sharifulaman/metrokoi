@@ -19,7 +19,7 @@ const DEVELOPER = {
   links: [
     { label: 'GitHub', shown: 'github.com/sharifulaman', url: 'https://github.com/sharifulaman' },
     { label: 'LinkedIn', shown: 'linkedin.com/in/sharifulamann', url: 'https://linkedin.com/in/sharifulamann' },
-    { label: 'Email', shown: 'sharifulamann@gmail.com', url: 'mailto:sharifulamann@gmail.com' },
+    { label: 'Email', shown: 'sharifulaman9@gmail.com', url: 'mailto:sharifulaman9@gmail.com' },
   ],
 } as const;
 
