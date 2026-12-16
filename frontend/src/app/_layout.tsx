@@ -11,6 +11,7 @@ import { useNotificationActions } from '@/features/notify/useNotificationActions
 import { useNearStationAlert } from '@/features/notify/useNearStationAlert';
 import { useRideProgressNotification } from '@/features/notify/useRideProgressNotification';
 import { useServiceReminders } from '@/features/notify/useServiceReminders';
+import { useAutoUpdatePrompt } from '@/features/update/useAppUpdate';
 import { useAutoRideDetector } from '@/features/ride/useAutoRideDetector';
 import { initI18n, useI18nLanguage } from '@/i18n';
 import { useClock } from '@/store/clock';
@@ -30,6 +31,7 @@ function Root() {
   useRideProgressNotification();
   useServiceReminders();
   useAutoRideDetector();
+  useAutoUpdatePrompt();
 
   useEffect(() => useClock.getState().stop(), []);
 

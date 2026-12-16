@@ -1,14 +1,17 @@
 name: Android APK
 
-# Builds an installable APK on GitHub's own machines (no EAS, no Expo account).
-# Run by hand: GitHub > Actions > Android APK > Run workflow; the APK is under "Artifacts" of the run.
-# The APK is signed with the debug key: fine to install on your own phone, not for the Play Store.
+# Builds an installable APK on GitHub's own machines (no EAS, no Expo account) and publishes it as a GitHub Release.
+# Run by hand: GitHub > Actions > Android APK > Run workflow. Installed apps find the newest release by itself
+# (Settings > More > App version, and a popup when the app opens) and update in place: no website, no manual download.
+# Release tag = build-<versionCode>; versionCode = 100 + run number, so every run is newer than the last.
+# The APK is signed with the debug key that `expo prebuild` generates (the same key every time, so updates install
+# over the old app): fine for your own phone, not for the Play Store. The repo must be public for the app to read releases.
 # Repository secrets: EXPO_PUBLIC_SUPABASE_URL, EXPO_PUBLIC_SUPABASE_ANON_KEY, EXPO_PUBLIC_GOOGLE_MAPS_API_KEY.
 on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -34,12 +37,22 @@ jobs:
           java-version: 21
       - run: npm ci
       - run: npm run check
+      # every build needs a higher versionCode than the one before, or Android refuses to install it over the old app
+      - run: node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f));j.expo.android.versionCode=100+Number(process.env.RUN);require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+        env:
+          RUN: ${{ github.run_number }}
       # android/ is generated, not stored in git
       - run: npx expo prebuild -p android --no-install
       - run: ./gradlew assembleRelease
         working-directory: frontend/android
-      - uses: actions/upload-artifact@v5
-        with:
-          name: metro-koi-apk
-          path: frontend/android/app/build/outputs/apk/release/app-release.apk
-          if-no-files-found: error
+      - run: |
+          cp android/app/build/outputs/apk/release/app-release.apk metro-koi.apk
+          code=$((100 + ${{ github.run_number }}))
+          version=$(node -p "require('./app.json').expo.version")
+          gh release create "build-$code" metro-koi.apk --latest \
+            --title "Metro Koi $version (build $code)" \
+            --notes "$(git log -1 --pretty=%s)" \
+            --target "$GITHUB_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

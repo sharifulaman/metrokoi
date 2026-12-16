@@ -7,6 +7,8 @@ import { Button, Card, IconTile, ListRow, Screen, SectionLabel, Segmented, Switc
 import { useT } from '@/i18n';
 import type { Lang, ThemeMode } from '@/models';
 import { enableNotifications } from '@/features/notify/notify';
+import { canSelfUpdate, installedVersionLabel } from '@/features/update/appUpdate';
+import { useAppUpdate } from '@/features/update/useAppUpdate';
 import { disableBackgroundRide, enableBackgroundRide } from '@/features/ride/backgroundRide';
 import { openAppSettings, showAlert } from '@/lib/alert';
 import { useSettings } from '@/store/settings';
@@ -42,6 +44,19 @@ export default function MoreScreen() {
     });
   };
   const { setLang, setThemeMode, setNotifications } = useSettings.getState();
+  const upd = useAppUpdate();
+  const updateSub =
+    upd.status === 'checking' ? t('update.checking')
+    : upd.status === 'downloading' ? t('update.downloading', { pct: Math.round(upd.progress * 100) })
+    : upd.status === 'error' ? t('update.error')
+    : upd.update ? t('update.available')
+    : upd.upToDate ? t('update.upToDate')
+    : t('update.check');
+  const onUpdateRow = () => {
+    if (upd.status === 'checking' || upd.status === 'downloading') return;
+    if (upd.update) void upd.install();
+    else void upd.check().then((u) => u && void useAppUpdate.getState().install());
+  };
   const [showCredits, setShowCredits] = useState(false);
   const taps = useRef({ n: 0, at: 0 });
   // tester / dev tools (database, survey, ride recorder, gallery) are hidden in a release build until the tester PIN is entered
@@ -97,6 +112,9 @@ export default function MoreScreen() {
             else useSurvey.getState().unlock();
           }
         }} />
+        {canSelfUpdate ? (
+          <ListRow title={`${t('update.row')} ${installedVersionLabel()}`} subtitle={updateSub} leading={<IconTile icon="info" tone="neutral" />} chevron divider onPress={onUpdateRow} testID="more-update" />
+        ) : null}
         {showCredits ? (
           <>
             <Text variant="label" tone="muted">{t('more.credits')}</Text>

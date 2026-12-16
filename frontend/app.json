@@ -28,8 +28,10 @@
       "predictiveBackGestureEnabled": false,
       "package": "com.metrokoi.app",
       "permissions": [
-        "android.permission.NFC"
-      ]
+        "android.permission.NFC",
+        "android.permission.REQUEST_INSTALL_PACKAGES"
+      ],
+      "versionCode": 1
     },
     "web": {
       "favicon": "./assets/favicon.png",
